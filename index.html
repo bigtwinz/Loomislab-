@@ -310,73 +310,245 @@ document.getElementById('description').textContent=descriptions[step-1];
 document.getElementById('bar').style.width=(step/8*100)+'%';
 
 document.getElementById('previous').disabled=step===1;
+function renderStep(){
+
+const canvas=document.getElementById('drawing');
+const ctx=canvas.getContext('2d');
+
+const W=700,H=850;
+const step=currentStep;
+
+ctx.clearRect(0,0,W,H);
+ctx.fillStyle='#fff';
+ctx.fillRect(0,0,W,H);
+
+const scale=Math.min(640/original.width,790/original.height);
+const w=original.width*scale;
+const h=original.height*scale;
+const x=(W-w)/2;
+const y=(H-h)/2;
+
+const temp=document.createElement('canvas');
+temp.width=W;
+temp.height=H;
+
+const t=temp.getContext('2d');
+t.fillStyle='#fff';
+t.fillRect(0,0,W,H);
+t.drawImage(original,x,y,w,h);
+
+let image=t.getImageData(0,0,W,H);
+let data=image.data;
+
+const strengths=[
+0.12,0.18,0.25,0.32,0.42,0.60,0.82,1
+];
+
+const amount=strengths[step-1];
+
+for(let i=0;i<data.length;i+=4){
+
+let gray=.299*data[i]+.587*data[i+1]+.114*data[i+2];
+
+let value=255-(255-gray)*amount;
+
+data[i]=value;
+data[i+1]=value;
+data[i+2]=value;
+}
+
+t.putImageData(image,0,0);
+ctx.drawImage(temp,0,0);
+
+// Construction guides
+if(step>=2){
+drawGuides(ctx,step);
+}
+
+// Step information
+document.getElementById('stepTitle').textContent=
+'Step '+step+': '+titles[step-1];
+
+document.getElementById('counter').textContent=
+step+' / 8';
+
+document.getElementById('description').textContent=
+descriptions[step-1];
+
+document.getElementById('bar').style.width=
+(step/8*100)+'%';
+
+document.getElementById('previous').disabled=step===1;
 document.getElementById('next').disabled=step===8;
 
 }
+
 
 function drawGuides(ctx,step){
 
 const angle=document.getElementById('angle').value;
 
-const cx=350+(angle==='three'?35:angle==='side'?85:0);
+const cx=350+(angle==='three'?30:angle==='side'?75:0);
 const cy=350;
-const rx=angle==='side'?135:175;
-const ry=190;
+
+const rx=angle==='side'?125:155;
+const ry=175;
 
 ctx.save();
-ctx.strokeStyle='#d64b50';
-ctx.lineWidth=2;
-ctx.globalAlpha=.75;
-ctx.setLineDash([8,7]);
 
-// Head construction circle
+ctx.strokeStyle='#d83f50';
+ctx.lineWidth=2;
+ctx.globalAlpha=.8;
+ctx.setLineDash([7,6]);
+
+// STEP 2: Cranium sphere
 ctx.beginPath();
 ctx.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);
 ctx.stroke();
 
+// STEP 3: Side plane
 if(step>=3){
+
+ctx.beginPath();
+
+ctx.ellipse(
+angle==='side'?cx-35:cx,
+cy,
+angle==='side'?rx*.65:rx*.72,
+ry,
+0,
+-Math.PI/2,
+Math.PI/2
+);
+
+ctx.stroke();
+
+// Side plane boundary
+ctx.beginPath();
+ctx.moveTo(cx,cy-ry);
+ctx.quadraticCurveTo(
+cx+rx*.15,cy,
+cx,cy+ry
+);
+ctx.stroke();
+}
+
+// STEP 4: Centre line
+if(step>=4){
+
+ctx.setLineDash([]);
+
+ctx.lineWidth=3;
 
 ctx.beginPath();
 
 if(angle==='front'){
 ctx.moveTo(cx,cy-ry);
 ctx.lineTo(cx,cy+ry);
-}else if(angle==='side'){
-ctx.moveTo(cx-70,cy-ry);
-ctx.quadraticCurveTo(cx+100,cy,cx-50,cy+ry);
-}else{
-ctx.moveTo(cx-95,cy-ry);
-ctx.quadraticCurveTo(cx+110,cy,cx-35,cy+ry);
+}
+else if(angle==='three'){
+ctx.moveTo(cx-55,cy-ry);
+ctx.quadraticCurveTo(
+cx+75,cy,
+cx-35,cy+ry
+);
+}
+else{
+ctx.moveTo(cx-85,cy-ry);
+ctx.quadraticCurveTo(
+cx+35,cy,
+cx-70,cy+ry
+);
 }
 
 ctx.stroke();
 }
 
-if(step>=4){
-ctx.beginPath();
-ctx.moveTo(cx-rx,cy-15);
-ctx.lineTo(cx+rx,cy-15);
-ctx.moveTo(cx-rx*.8,cy+65);
-ctx.lineTo(cx+rx*.8,cy+65);
-ctx.stroke();
-}
-
+// STEP 5: Facial proportion guides
 if(step>=5){
+
+ctx.setLineDash([8,6]);
+ctx.lineWidth=2;
+
+const lines=[
+cy-35,
+cy+35,
+cy+100
+];
+
+lines.forEach(line=>{
 ctx.beginPath();
-ctx.moveTo(cx-rx*.72,cy+25);
-ctx.quadraticCurveTo(cx,cy+ry*1.35,cx+rx*.72,cy+25);
+ctx.moveTo(cx-rx*.9,line);
+ctx.lineTo(cx+rx*.9,line);
 ctx.stroke();
+});
+
 }
 
+// STEP 6: Jaw construction
 if(step>=6){
+
 ctx.setLineDash([]);
+
+ctx.lineWidth=3;
+
 ctx.beginPath();
-ctx.arc(cx-65,cy-15,7,0,Math.PI*2);
-ctx.arc(cx+65,cy-15,7,0,Math.PI*2);
+
+ctx.moveTo(cx-rx*.75,cy+15);
+
+ctx.quadraticCurveTo(
+cx-rx*.65,cy+ry*.9,
+cx,cy+ry*1.15
+);
+
+ctx.quadraticCurveTo(
+cx+rx*.65,cy+ry*.9,
+cx+rx*.75,cy+15
+);
+
 ctx.stroke();
+
+}
+
+// STEP 7: Feature placement markers
+if(step>=7){
+
+ctx.fillStyle='#d83f50';
+
+const points=[
+[cx-55,cy-35],
+[cx+55,cy-35],
+[cx,cy+35],
+[cx,cy+100]
+];
+
+points.forEach(point=>{
+
+ctx.beginPath();
+ctx.arc(point[0],point[1],6,0,Math.PI*2);
+ctx.fill();
+
+});
+
+}
+
+// STEP 8: Final construction overlay
+if(step>=8){
+
+ctx.globalAlpha=.45;
+ctx.strokeStyle='#777';
+ctx.lineWidth=1;
+
+ctx.setLineDash([3,5]);
+
+ctx.beginPath();
+ctx.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);
+ctx.stroke();
+
 }
 
 ctx.restore();
+
 }
 
 function changeStep(direction){
