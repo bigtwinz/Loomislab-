@@ -2,402 +2,398 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fffaf6">
 <title>LoomisLab</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #fffaf6;
-  color: #171717;
-  padding-bottom: 90px;
-}
-
-header {
-  padding: 25px 22px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 27px;
-  font-weight: 900;
-  color: #e83c50;
-}
-
-.logo span {
-  color: #171717;
-}
-
-.hero {
-  padding: 20px 25px 30px;
-}
-
-.hero h1 {
-  font-size: 38px;
-  line-height: 1.2;
-}
-
-.hero h1 span {
-  color: #e83c50;
-}
-
-.hero p {
-  margin-top: 12px;
-  color: #777;
-  line-height: 1.5;
-}
-
-.card {
-  margin: 15px 20px;
-  padding: 22px;
-  border-radius: 28px;
-  background: #fde7df;
-}
-
-.card h2 {
-  font-size: 23px;
-  margin-bottom: 12px;
-}
-
-.card p {
-  color: #666;
-  line-height: 1.5;
-}
-
-.card.purple {
-  background: #e9e6fa;
-}
-
-button {
-  border: none;
-  cursor: pointer;
-  font-size: 16px;
-  font-weight: bold;
-}
-
-.primary {
-  background: #e83c50;
-  color: white;
-  padding: 16px 22px;
-  border-radius: 30px;
-  width: 100%;
-  margin-top: 18px;
-}
-
-.secondary {
-  background: white;
-  color: #e83c50;
-  padding: 13px;
-  border-radius: 15px;
-  margin-top: 10px;
-}
-
-.upload {
-  border: 2px dashed #e83c50;
-  padding: 35px 15px;
-  border-radius: 20px;
-  text-align: center;
-  background: white;
-  margin-top: 20px;
-}
-
-.upload input {
-  width: 100%;
-  margin-top: 15px;
-}
-
-.preview {
-  width: 100%;
-  max-height: 350px;
-  object-fit: contain;
-  margin-top: 15px;
-  border-radius: 15px;
-  display: none;
-}
-
-.section {
-  display: none;
-  padding: 15px 20px;
-}
-
-.section.active {
-  display: block;
-}
-
-.section h2 {
-  margin-bottom: 15px;
-}
-
-select {
-  width: 100%;
-  padding: 15px;
-  margin-top: 12px;
-  border-radius: 12px;
-  border: 1px solid #ddd;
-  background: white;
-  font-size: 16px;
-}
-
-.steps {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.step {
-  background: white;
-  padding: 15px;
-  border-radius: 16px;
-  border: 1px solid #eee;
-}
-
-.step strong {
-  color: #e83c50;
-}
-
-.step p {
-  font-size: 13px;
-  margin-top: 8px;
-  color: #777;
-  line-height: 1.4;
-}
-
-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background: white;
-  padding: 15px 5px;
-  display: flex;
-  justify-content: space-around;
-  box-shadow: 0 -3px 20px #00000015;
-}
-
-nav button {
-  background: transparent;
-  color: #777;
-  font-size: 13px;
-}
-
-nav button.active {
-  color: #e83c50;
-}
-
-#result {
-  display: none;
-}
-
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#fffaf6;color:#191919;padding-bottom:85px}
+header{padding:22px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:900}
+.logo span{color:#e83c50}
+.hero{padding:25px}
+.hero h1{font-size:38px;line-height:1.2}
+.red{color:#e83c50}
+.hero p{color:#777;margin-top:12px;line-height:1.5}
+.card{margin:15px 18px;padding:23px;border-radius:25px;background:#fde7df}
+.purple{background:#e9e6fa}
+.card h2{margin-bottom:12px}
+.card p{color:#666;line-height:1.5}
+button{border:0;cursor:pointer;font-weight:bold}
+.primary{background:#e83c50;color:white;padding:16px;border-radius:30px;width:100%;margin-top:17px}
+.secondary{background:#eee8e5;padding:13px;border-radius:12px;margin:5px;color:#333}
+.section{display:none;padding:15px 20px}
+.section.active{display:block}
+.upload{padding:28px 15px;background:white;border:2px dashed #e83c50;border-radius:18px;text-align:center;margin:20px 0}
+input[type=file]{width:100%;margin-top:15px}
+select{width:100%;padding:14px;margin:10px 0 18px;border:1px solid #ddd;border-radius:12px;background:white}
+.preview{width:100%;max-height:350px;object-fit:contain;margin-top:15px;display:none;border-radius:12px}
+.workspace{background:white;border-radius:18px;padding:12px;margin-top:20px}
+.workspace canvas{width:100%;height:auto;display:block;border-radius:10px;background:#eee}
+.stephead{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px}
+.stephead h3{color:#e83c50}
+.progress{height:7px;background:#eee;border-radius:10px;margin:12px 0}
+.bar{height:7px;background:#e83c50;border-radius:10px;width:12.5%}
+.instruction{background:#fde7df;padding:18px;border-radius:16px;margin-top:15px;line-height:1.6}
+.controls{display:flex;gap:8px;margin-top:15px}
+.controls button{flex:1;padding:14px;border-radius:12px;background:#e83c50;color:white}
+.controls button:disabled{opacity:.4}
+nav{position:fixed;bottom:0;left:0;width:100%;background:white;display:flex;justify-content:space-around;padding:14px 5px;box-shadow:0 -3px 18px #0002}
+nav button{background:none;color:#777;font-size:13px;line-height:1.6}
+nav button.active{color:#e83c50}
+.small{font-size:12px;color:#777;margin-top:10px;line-height:1.5}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo"><span>Loomis</span>Lab ✏️</div>
+<div class="logo">Loomis<span>Lab</span> ✏️</div>
 </header>
 
 <div id="home" class="section active">
 
-  <div class="hero">
-    <h1>Draw more.<br>Learn <span>better.</span></h1>
-    <p>Your personal guide to mastering portrait drawing.</p>
-  </div>
+<div class="hero">
+<h1>Draw more.<br>Learn <span class="red">better.</span></h1>
+<p>Your personal portrait drawing tutor.</p>
+</div>
 
-  <div class="card">
-    <h2>🎨 AI Loomis Studio</h2>
-    <p>Turn portrait photographs into progressive drawing lessons.</p>
-    <button class="primary" onclick="showPage('studio')">
-      Start Drawing →
-    </button>
-  </div>
+<div class="card">
+<h2>🎨 AI Loomis Studio</h2>
+<p>Transform portraits into progressive drawing exercises.</p>
+<button class="primary" onclick="show('studio')">Start Drawing →</button>
+</div>
 
-  <div class="card purple">
-    <h2>✏️ My Drawing Lessons</h2>
-    <p>Learn head construction, proportions and portrait techniques.</p>
-    <button class="primary" onclick="showPage('lessons')">
-      Explore Lessons →
-    </button>
-  </div>
+<div class="card purple">
+<h2>✏️ Learn the Loomis Method</h2>
+<p>Understand head construction, facial proportions and perspective.</p>
+<button class="primary" onclick="show('lessons')">Explore Lessons →</button>
+</div>
 
 </div>
 
 <div id="studio" class="section">
 
-  <h2>AI Loomis Studio</h2>
-  <p>Upload a portrait to begin your drawing journey.</p>
+<h2>AI Loomis Studio</h2>
+<p class="small">Upload a portrait to create your drawing exercise.</p>
 
-  <div class="upload">
-    <h3>📷 Upload a Portrait</h3>
-    <p>Select a photograph from your gallery.</p>
-    <input type="file" id="photo" accept="image/*">
-    <img id="preview" class="preview">
-  </div>
+<div class="upload">
+<h3>📷 Choose a portrait</h3>
+<input type="file" id="photo" accept="image/*">
+<img id="preview" class="preview">
+</div>
 
-  <h3 style="margin-top:25px">Head Angle</h3>
+<h3>Head angle</h3>
+<select id="angle">
+<option value="front">Front view</option>
+<option value="three">Three-quarter view</option>
+<option value="side">Side profile</option>
+</select>
 
-  <select id="angle">
-    <option>Front View</option>
-    <option>Three-Quarter View</option>
-    <option>Side Profile</option>
-  </select>
+<h3>Difficulty</h3>
+<select id="difficulty">
+<option>Beginner</option>
+<option>Intermediate</option>
+<option>Advanced</option>
+</select>
 
-  <h3 style="margin-top:20px">Drawing Difficulty</h3>
+<button class="primary" onclick="generate()">Create Drawing Lesson →</button>
 
-  <select id="level">
-    <option>Beginner</option>
-    <option>Intermediate</option>
-    <option>Advanced</option>
-  </select>
+<div id="workspace" style="display:none">
 
-  <button class="primary" onclick="generateLesson()">
-    Generate Drawing Lesson →
-  </button>
+<div class="stephead">
+<h3 id="stepTitle">Step 1</h3>
+<span id="counter">1 / 8</span>
+</div>
 
-  <div id="result">
-    <h2 style="margin-top:30px">Your 8 Drawing Steps</h2>
-    <p>Follow each stage in order.</p>
-    <div class="steps" id="steps"></div>
-  </div>
+<div class="progress"><div class="bar" id="bar"></div></div>
 
+<div class="workspace">
+<canvas id="drawing" width="700" height="850"></canvas>
+</div>
+
+<div class="instruction">
+<strong>Drawing instructions</strong>
+<p id="description" style="margin-top:8px"></p>
+</div>
+
+<div class="controls">
+<button id="previous" onclick="changeStep(-1)">← Previous</button>
+<button id="next" onclick="changeStep(1)">Next →</button>
+</div>
+
+<button class="primary" onclick="downloadDrawing()">Download Drawing</button>
+
+<p class="small">Your drawings are generated locally on your device. No photograph is uploaded to an AI server.</p>
+
+</div>
 </div>
 
 <div id="lessons" class="section">
-  <h2>Drawing Lessons</h2>
-  <div class="card">
-    <h3>The Loomis Method</h3>
-    <p>Understand the basic structure of the human head.</p>
-  </div>
-  <div class="card purple">
-    <h3>Facial Proportions</h3>
-    <p>Learn how to position the eyes, nose, ears and mouth.</p>
-  </div>
+<h2>Drawing Lessons</h2>
+
+<div class="card">
+<h3>1. The Loomis Method</h3>
+<p>Learn to construct the human head using a sphere, side planes and jaw structure.</p>
+</div>
+
+<div class="card purple">
+<h3>2. Facial Proportions</h3>
+<p>Understand the placement of the eyes, nose, mouth and ears.</p>
+</div>
+
+<div class="card">
+<h3>3. Understanding Perspective</h3>
+<p>Learn how the centre line changes when the head turns.</p>
+</div>
 </div>
 
 <div id="collections" class="section">
-  <h2>My Collections</h2>
-  <p>Your saved drawing lessons will appear here.</p>
+<h2>My Collections</h2>
+<p>Your saved lessons will be available here in a future update.</p>
 </div>
 
 <div id="settings" class="section">
-  <h2>Settings</h2>
-  <div class="card">
-    <h3>LoomisLab</h3>
-    <p>Version 1.0</p>
-    <p>Learn to Draw. One Step at a Time.</p>
-  </div>
+<h2>Settings</h2>
+<div class="card">
+<h3>LoomisLab</h3>
+<p>Version 2.0</p>
+<p>Learn to Draw. One Step at a Time.</p>
+</div>
 </div>
 
 <nav>
-  <button onclick="showPage('collections')" id="nav-collections">▣<br>Collections</button>
-  <button onclick="showPage('home')" id="nav-home" class="active">⌂<br>Home</button>
-  <button onclick="showPage('settings')" id="nav-settings">⚙<br>Settings</button>
+<button id="nav-collections" onclick="show('collections')">▣<br>Collections</button>
+<button id="nav-home" class="active" onclick="show('home')">⌂<br>Home</button>
+<button id="nav-settings" onclick="show('settings')">⚙<br>Settings</button>
 </nav>
 
 <script>
 
-const titles = [
-  "Basic Head Shape",
-  "Loomis Sphere",
-  "Centre Line",
-  "Facial Guidelines",
-  "Jaw Construction",
-  "Facial Features",
-  "Hair and Details",
-  "Final Portrait"
+let original=null;
+let currentStep=1;
+
+const titles=[
+"Basic Head Shape",
+"Loomis Sphere",
+"Centre Line",
+"Facial Guidelines",
+"Jaw Construction",
+"Facial Features",
+"Hair and Details",
+"Final Portrait"
 ];
 
-const descriptions = [
-  "Start with a simple oval or sphere to establish the overall head shape.",
-  "Construct the cranium as a sphere. Think of the head as a three-dimensional form.",
-  "Draw a curved centre line to show the direction in which the head is facing.",
-  "Add the brow line and other facial guidelines to establish proportions.",
-  "Build the sides of the face and connect them to form the jaw and chin.",
-  "Position the eyes, nose, ears and mouth using your construction guidelines.",
-  "Add the hair mass, refine facial contours and introduce smaller details.",
-  "Clean up your construction lines and complete the portrait."
+const descriptions=[
+"Begin by observing the overall silhouette. Draw a simple oval to establish the basic head shape. Avoid details.",
+"Construct the cranium as a three-dimensional sphere. Observe the roundness of the skull rather than treating the head as a flat oval.",
+"Add a curved centre line running down the face. It helps establish the direction in which the head is facing.",
+"Establish the brow line and horizontal facial guidelines. Use them to understand the proportions of the face.",
+"Connect the side planes of the cranium to the jaw. Establish the cheekbones, chin and lower face.",
+"Begin placing the eyes, nose, ears and mouth. Use the construction guidelines to maintain their positions.",
+"Observe the larger shapes of the hair and refine the facial contours. Add details gradually.",
+"Refine the portrait, strengthen important lines and clean up unnecessary construction marks."
 ];
 
-function showPage(page) {
-  document.querySelectorAll('.section').forEach(el => {
-    el.classList.remove('active');
-  });
-
-  document.getElementById(page).classList.add('active');
-
-  document.querySelectorAll('nav button').forEach(el => {
-    el.classList.remove('active');
-  });
-
-  const nav = document.getElementById('nav-' + page);
-  if(nav) nav.classList.add('active');
-
-  window.scrollTo(0,0);
+function show(page){
+document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+document.getElementById(page).classList.add('active');
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+let nav=document.getElementById('nav-'+page);
+if(nav)nav.classList.add('active');
+window.scrollTo(0,0);
 }
 
-document.getElementById('photo').addEventListener('change', function(e) {
-  const file = e.target.files[0];
+document.getElementById('photo').addEventListener('change',function(e){
+const file=e.target.files[0];
+if(!file)return;
 
-  if(file) {
-    const reader = new FileReader();
+if(!file.type.startsWith('image/')){
+alert('Please select an image.');
+return;
+}
 
-    reader.onload = function(event) {
-      const preview = document.getElementById('preview');
-      preview.src = event.target.result;
-      preview.style.display = 'block';
-    };
+if(file.size>12*1024*1024){
+alert('Please choose an image smaller than 12 MB.');
+return;
+}
 
-    reader.readAsDataURL(file);
-  }
+const reader=new FileReader();
+
+reader.onload=function(event){
+const img=new Image();
+img.onload=function(){
+original=img;
+const preview=document.getElementById('preview');
+preview.src=event.target.result;
+preview.style.display='block';
+};
+img.src=event.target.result;
+};
+
+reader.readAsDataURL(file);
 });
 
-function generateLesson() {
+function generate(){
+if(!original){
+alert('Please upload a portrait first.');
+return;
+}
 
-  const photo = document.getElementById('photo');
+currentStep=1;
+document.getElementById('workspace').style.display='block';
+renderStep();
+document.getElementById('workspace').scrollIntoView({behavior:'smooth'});
+}
 
-  if(!photo.files.length) {
-    alert("Please upload a portrait first.");
-    return;
-  }
+function renderStep(){
 
-  const steps = document.getElementById('steps');
+const canvas=document.getElementById('drawing');
+const ctx=canvas.getContext('2d');
 
-  steps.innerHTML = '';
+ctx.clearRect(0,0,700,850);
+ctx.fillStyle='#fff';
+ctx.fillRect(0,0,700,850);
 
-  titles.forEach((title,index) => {
+const scale=Math.min(640/original.width,790/original.height);
+const w=original.width*scale;
+const h=original.height*scale;
+const x=(700-w)/2;
+const y=(850-h)/2;
 
-    const div = document.createElement('div');
-    div.className = 'step';
+const temp=document.createElement('canvas');
+temp.width=700;
+temp.height=850;
+const t=temp.getContext('2d');
 
-    div.innerHTML = `
-      <strong>STEP ${index+1}</strong>
-      <h3 style="margin-top:8px">${title}</h3>
-      <p>${descriptions[index]}</p>
-    `;
+t.fillStyle='#fff';
+t.fillRect(0,0,700,850);
+t.drawImage(original,x,y,w,h);
 
-    steps.appendChild(div);
+let image=t.getImageData(0,0,700,850);
+let data=image.data;
+let step=currentStep;
 
-  });
+for(let i=0;i<data.length;i+=4){
 
-  document.getElementById('result').style.display = 'block';
+let gray=.299*data[i]+.587*data[i+1]+.114*data[i+2];
 
-  document.getElementById('result').scrollIntoView({
-    behavior:'smooth'
-  });
+let amount=[0,.12,.25,.38,.50,.65,.82,1][step-1];
 
+let value=255-(255-gray)*amount;
+
+data[i]=value;
+data[i+1]=value;
+data[i+2]=value;
+}
+
+t.putImageData(image,0,0);
+
+if(step>=2){
+t.save();
+t.globalCompositeOperation='multiply';
+t.globalAlpha=.48;
+t.drawImage(original,x,y,w,h);
+t.restore();
+}
+
+ctx.drawImage(temp,0,0);
+
+if(step>=2){
+drawGuides(ctx,step);
+}
+
+document.getElementById('stepTitle').textContent='Step '+step+': '+titles[step-1];
+document.getElementById('counter').textContent=step+' / 8';
+document.getElementById('description').textContent=descriptions[step-1];
+document.getElementById('bar').style.width=(step/8*100)+'%';
+
+document.getElementById('previous').disabled=step===1;
+document.getElementById('next').disabled=step===8;
+
+}
+
+function drawGuides(ctx,step){
+
+const angle=document.getElementById('angle').value;
+
+const cx=350+(angle==='three'?35:angle==='side'?85:0);
+const cy=350;
+const rx=angle==='side'?135:175;
+const ry=190;
+
+ctx.save();
+ctx.strokeStyle='#d64b50';
+ctx.lineWidth=2;
+ctx.globalAlpha=.75;
+ctx.setLineDash([8,7]);
+
+// Head construction circle
+ctx.beginPath();
+ctx.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);
+ctx.stroke();
+
+if(step>=3){
+
+ctx.beginPath();
+
+if(angle==='front'){
+ctx.moveTo(cx,cy-ry);
+ctx.lineTo(cx,cy+ry);
+}else if(angle==='side'){
+ctx.moveTo(cx-70,cy-ry);
+ctx.quadraticCurveTo(cx+100,cy,cx-50,cy+ry);
+}else{
+ctx.moveTo(cx-95,cy-ry);
+ctx.quadraticCurveTo(cx+110,cy,cx-35,cy+ry);
+}
+
+ctx.stroke();
+}
+
+if(step>=4){
+ctx.beginPath();
+ctx.moveTo(cx-rx,cy-15);
+ctx.lineTo(cx+rx,cy-15);
+ctx.moveTo(cx-rx*.8,cy+65);
+ctx.lineTo(cx+rx*.8,cy+65);
+ctx.stroke();
+}
+
+if(step>=5){
+ctx.beginPath();
+ctx.moveTo(cx-rx*.72,cy+25);
+ctx.quadraticCurveTo(cx,cy+ry*1.35,cx+rx*.72,cy+25);
+ctx.stroke();
+}
+
+if(step>=6){
+ctx.setLineDash([]);
+ctx.beginPath();
+ctx.arc(cx-65,cy-15,7,0,Math.PI*2);
+ctx.arc(cx+65,cy-15,7,0,Math.PI*2);
+ctx.stroke();
+}
+
+ctx.restore();
+}
+
+function changeStep(direction){
+let next=currentStep+direction;
+if(next<1||next>8)return;
+currentStep=next;
+renderStep();
+}
+
+function downloadDrawing(){
+const canvas=document.getElementById('drawing');
+const link=document.createElement('a');
+link.download='LoomisLab-Step-'+currentStep+'.png';
+link.href=canvas.toDataURL('image/png');
+link.click();
 }
 
 </script>
-
 </body>
 </html>
