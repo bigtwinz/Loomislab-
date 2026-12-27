@@ -404,55 +404,227 @@ function draw(){
   line(ctx,P(168),nose);
  }
 
- if(stage>=3){
-  ctx.strokeStyle="#6dff9b";
-  const eyeL=P(33);
-  const eyeR=P(263);
-  line(ctx,eyeL,eyeR);
-  line(ctx,{x:left.x,y:brow.y},{x:right.x,y:brow.y});
+function draw(){
+
+ const canvas=$("canvas");
+ const ctx=canvas.getContext("2d");
+
+ const w=canvas.width;
+ const h=canvas.height;
+
+ ctx.clearRect(0,0,w,h);
+
+ if(!image)return;
+
+ const scale=Math.min(w/image.width,h/image.height);
+ const iw=image.width*scale;
+ const ih=image.height*scale;
+ const ox=(w-iw)/2;
+ const oy=(h-ih)/2;
+
+ ctx.drawImage(image,ox,oy,iw,ih);
+
+ $("stageTitle").textContent=stages[stage];
+ $("stageDescription").textContent=descriptions[stage];
+
+ if(!landmarks)return;
+
+ const P=i=>({
+  x:ox+landmarks[i].x*iw,
+  y:oy+landmarks[i].y*ih
+ });
+
+ const forehead=P(10);
+ const chin=P(152);
+
+ const left=P(234);
+ const right=P(454);
+
+ const nose=P(1);
+
+ const cx=(left.x+right.x)/2;
+ const faceHeight=chin.y-forehead.y;
+ const faceWidth=right.x-left.x;
+
+ // STAGE 1: CRANIUM
+
+ if(stage>=0){
+
+  const radius=faceWidth*.55;
+  const skullY=forehead.y+faceHeight*.25;
+
+  ctx.strokeStyle="#ffb347";
+  ctx.lineWidth=3;
+  ctx.setLineDash([]);
+
+  ctx.beginPath();
+
+  ctx.ellipse(
+   cx,
+   skullY,
+   radius,
+   radius,
+   0,
+   0,
+   Math.PI*2
+  );
+
+  ctx.stroke();
  }
+
+ // STAGE 2: SIDE PLANES
+
+ if(stage>=1){
+
+  ctx.strokeStyle="#ffdf70";
+  ctx.lineWidth=2;
+
+  ctx.beginPath();
+
+  ctx.moveTo(cx,forehead.y-faceHeight*.15);
+  ctx.lineTo(cx,chin.y);
+
+  ctx.stroke();
+
+  ctx.beginPath();
+
+  ctx.moveTo(left.x,forehead.y+faceHeight*.25);
+
+  ctx.lineTo(cx-faceWidth*.22,nose.y);
+
+  ctx.lineTo(cx,chin.y);
+
+  ctx.lineTo(cx+faceWidth*.22,nose.y);
+
+  ctx.lineTo(right.x,forehead.y+faceHeight*.25);
+
+  ctx.stroke();
+ }
+
+ // STAGE 3: CENTRE LINE
+
+ if(stage>=2){
+
+  ctx.strokeStyle="#ff5252";
+  ctx.lineWidth=3;
+
+  ctx.beginPath();
+
+  ctx.moveTo(forehead.x,forehead.y);
+
+  ctx.quadraticCurveTo(
+   nose.x+faceWidth*.05,
+   nose.y,
+   chin.x,
+   chin.y
+  );
+
+  ctx.stroke();
+ }
+
+ // STAGE 4: BROW AND EYE LINE
+
+ if(stage>=3){
+
+  ctx.strokeStyle="#6dff9b";
+  ctx.lineWidth=2;
+
+  const eyeLeft=P(33);
+  const eyeRight=P(263);
+
+  const browLeft=P(70);
+  const browRight=P(300);
+
+  line(ctx,browLeft,browRight);
+  line(ctx,eyeLeft,eyeRight);
+ }
+
+ // STAGE 5: JAW
 
  if(stage>=4){
+
   ctx.strokeStyle="#ffd166";
+  ctx.lineWidth=3;
+
   const jawLeft=P(172);
   const jawRight=P(397);
+
+  line(ctx,left,jawLeft);
   line(ctx,jawLeft,chin);
   line(ctx,chin,jawRight);
+  line(ctx,jawRight,right);
  }
+
+ // STAGE 6: FACIAL FEATURES
 
  if(stage>=5){
+
   ctx.fillStyle="#ffffff";
-  [33,133,362,263,1,61,291,13,14,152,10].forEach(id=>{
+
+  const featurePoints=[
+   33,133,362,263,
+   1,61,291,13,14,152
+  ];
+
+  featurePoints.forEach(id=>{
+
    const p=P(id);
+
    ctx.beginPath();
-   ctx.arc(p.x,p.y,4,0,Math.PI*2);
+   ctx.arc(p.x,p.y,5,0,Math.PI*2);
    ctx.fill();
+
   });
  }
+
+ // STAGE 7: FACIAL PROPORTIONS
 
  if(stage>=6){
+
   ctx.strokeStyle="#00d9ff";
-  ctx.lineWidth=1;
-  const eyeA=P(33);
-  const eyeB=P(263);
-  const mouthA=P(61);
-  const mouthB=P(291);
-  line(ctx,eyeA,eyeB);
-  line(ctx,mouthA,mouthB);
+  ctx.lineWidth=2;
+  ctx.setLineDash([7,5]);
+
+  const nose=P(1);
+  const mouth=P(13);
+
+  line(ctx,left,right);
+
+  line(ctx,nose,mouth);
+
+  ctx.setLineDash([]);
  }
 
+ // STAGE 8: FINAL CONSTRUCTION
+
  if(stage>=7){
-  ctx.strokeStyle="rgba(255,255,255,.65)";
+
+  ctx.strokeStyle="rgba(255,255,255,.8)";
   ctx.lineWidth=1;
+
+  const oval=[
+   10,338,297,332,284,251,389,356,
+   454,323,361,288,397,365,379,378,
+   400,377,152,148,176,149,150,136,
+   172,58,132,93,234,127,162,21,
+   54,103,67,109
+  ];
+
   ctx.beginPath();
+
   oval.forEach((id,i)=>{
+
    const p=P(id);
+
    if(i===0)ctx.moveTo(p.x,p.y);
    else ctx.lineTo(p.x,p.y);
+
   });
+
   ctx.closePath();
   ctx.stroke();
  }
+
 }
 
 $("next").addEventListener("click",()=>{
